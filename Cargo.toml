@@ -1,0 +1,20 @@
+[package]
+name = "easy-flatpak-packer"
+version = "0.1.0"
+edition = "2021"
+authors = ["Your Name <your.email@example.com>"]
+description = "GUI tool to easily package any binary into a Flatpak"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+gtk4 = { version = "0.9", features = ["v4_6"] }
+libadwaita = { version = "0.7", features = ["v1_2"] }
+glib = "0.20"
+async-channel = "2.3"
+askama = "0.12"
+anyhow = "1.0"
+log = "0.4"
+env_logger = "0.11"
+
+[build-dependencies]
+glib-build-tools = "0.20"

@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.6"/>
+  <requires lib="libadwaita" version="1.0"/>
+
+  <menu id="primary_menu">
+    <section>
+      <item>
+        <attribute name="label">About Easy Flatpak Packer</attribute>
+        <attribute name="action">app.about</attribute>
+      </item>
+    </section>
+  </menu>
+
+  <template class="EasyFlatpakPackerWindow" parent="AdwApplicationWindow">
+    <property name="default-width">800</property>
+    <property name="default-height">700</property>
+    <property name="title">Easy Flatpak Packer</property>
+    <property name="content">
+      <object class="AdwToastOverlay" id="toast_overlay">
+        <property name="child">
+          <object class="GtkBox">
+            <property name="orientation">vertical</property>
+
+            <!-- Header Bar -->
+            <child>
+              <object class="AdwHeaderBar">
+                <child type="end">
+                  <object class="GtkMenuButton">
+                    <property name="icon-name">open-menu-symbolic</property>
+                    <property name="menu-model">primary_menu</property>
+                  </object>
+                </child>
+              </object>
+            </child>
+
+            <!-- Main Content -->
+            <child>
+              <object class="GtkScrolledWindow">
+                <property name="vexpand">true</property>
+                <property name="hexpand">true</property>
+                <property name="child">
+                  <object class="AdwClamp">
+                    <property name="maximum-size">800</property>
+                    <property name="margin-top">24</property>
+                    <property name="margin-bottom">24</property>
+                    <property name="margin-start">12</property>
+                    <property name="margin-end">12</property>
+                    <property name="child">
+                      <object class="GtkBox">
+                        <property name="orientation">vertical</property>
+                        <property name="spacing">24</property>
+
+                        <!-- Application Information Section -->
+                        <child>
+                          <object class="AdwPreferencesGroup">
+                            <property name="title">Application Information</property>
+                            <property name="description">Basic information about your application</property>
+
+                            <child>
+                              <object class="AdwEntryRow" id="app_name_entry">
+                                <property name="title">Application Name</property>
+                                <property name="input-purpose">free-form</property>
+                              </object>
+                            </child>
+
+                            <child>
+                              <object class="AdwEntryRow" id="app_id_entry">
+                                <property name="title">Application ID</property>
+                                <property name="input-purpose">free-form</property>
+                                <property name="text">com.example.MyApp</property>
+                              </object>
+                            </child>
+
+                            <child>
+                              <object class="AdwComboRow" id="sdk_version_combo">
+                                <property name="title">SDK Version</property>
+                                <property name="subtitle">Freedesktop SDK version to use for building</property>
+                                <property name="subtitle-lines">0</property>
+                                <property name="title-lines">0</property>
+                              </object>
+                            </child>
+
+                            <child>
+                              <object class="AdwActionRow" id="binary_row">
+                                <property name="title">Main Binary</property>
+                                <property name="subtitle">Select the executable file to package</property>
+                                <child type="suffix">
+                                  <object class="GtkBox">
+                                    <property name="spacing">6</property>
+                                    <child>
+                                      <object class="GtkLabel" id="binary_label">
+                                        <property name="label">No file selected</property>
+                                        <style>
+                                          <class name="dim-label"/>
+                                        </style>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkButton" id="select_binary_btn">
+                                        <property name="icon-name">document-open-symbolic</property>
+                                        <property name="valign">center</property>
+                                        <property name="tooltip-text">Select binary file</property>
+                                      </object>
+                                    </child>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+
+                        <!-- Build Section -->
+                        <child>
+                          <object class="AdwPreferencesGroup">
+                            <property name="title">Build</property>
+                            <child>
+                              <object class="GtkBox">
+                                <property name="orientation">vertical</property>
+                                <property name="spacing">12</property>
+                                <property name="margin-top">12</property>
+                                <property name="margin-bottom">12</property>
+                                <child>
+                                  <object class="GtkBox">
+                                    <property name="spacing">12</property>
+                                    <property name="halign">center</property>
+                                    <child>
+                                      <object class="GtkButton" id="build_btn">
+                                        <property name="label">Generate Flatpak</property>
+                                        <style>
+                                          <class name="suggested-action"/>
+                                          <class name="pill"/>
+                                        </style>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkSpinner" id="build_spinner">
+                                        <property name="visible">false</property>
+                                      </object>
+                                    </child>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+
+                        <!-- Log Section -->
+                        <child>
+                          <object class="AdwPreferencesGroup">
+                            <property name="title">Build Log</property>
+                            <child>
+                              <object class="GtkFrame">
+                                <style>
+                                  <class name="view"/>
+                                </style>
+                                <property name="child">
+                                  <object class="GtkScrolledWindow" id="log_scrolled">
+                                    <property name="vexpand">true</property>
+                                    <property name="min-content-height">300</property>
+                                    <property name="child">
+                                      <object class="GtkTextView" id="log_view">
+                                        <property name="editable">false</property>
+                                        <property name="cursor-visible">false</property>
+                                        <property name="monospace">true</property>
+                                        <property name="wrap-mode">word-char</property>
+                                        <property name="left-margin">12</property>
+                                        <property name="right-margin">12</property>
+                                        <property name="top-margin">12</property>
+                                        <property name="bottom-margin">12</property>
+                                      </object>
+                                    </property>
+                                  </object>
+                                </property>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+
+                      </object>
+                    </property>
+                  </object>
+                </property>
+              </object>
+            </child>
+
+          </object>
+        </property>
+      </object>
+    </property>
+  </template>
+</interface>

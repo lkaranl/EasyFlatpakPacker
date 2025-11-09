@@ -1,0 +1,31 @@
+app-id: {{ app_id }}
+runtime: org.freedesktop.Platform
+runtime-version: '{{ sdk_version }}'
+sdk: org.freedesktop.Sdk
+command: {{ binary_name }}
+
+finish-args:
+  # IPC communication
+  - --share=ipc
+  # Wayland support
+  - --socket=wayland
+  # X11 support (fallback)
+  - --socket=x11
+  # GPU acceleration
+  - --device=dri
+  # Audio support
+  - --socket=pulseaudio
+  # Network access (commonly needed)
+  - --share=network
+  # Filesystem access (adjust as needed)
+  - --filesystem=home
+
+modules:
+  - name: {{ app_name }}
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 {{ binary_name }} /app/bin/{{ binary_name }}
+    sources:
+      - type: file
+        path: {{ binary_path }}
+        dest-filename: {{ binary_name }}
